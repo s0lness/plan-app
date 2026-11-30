@@ -1,11 +1,11 @@
 # 0011 - L'aimant remplace les règles, pour tout le mobilier
 
-Status: accepted, 2026-09-02. Lot 3 de `docs/simplification-2026-09-02.md`. Généralise l'aimant du
+Status: accepted, 2026-09-02. Lot 3 de l'étude du 02/09 (`git show 3f8d0c1^:docs/simplification-2026-09-02.md`). Généralise l'aimant du
 radiateur (F1) et **renverse la moitié « mobilier » de [G-7](../invariants.md)** : la pénétration
 acquise, la tolérance par pièce et le renvoi à la maison n'existent plus.
 
 ## Contexte
-Le propriétaire : « notre app est un peu clunky ». Le relevé de `docs/simplification-2026-09-02.md`
+Le propriétaire : « notre app est un peu clunky ». Le relevé de l'étude du 02/09 (`git show 3f8d0c1^:docs/simplification-2026-09-02.md`)
 §3.5 nomme la cause pour le mobilier : **il est bridé par des règles au lieu d'être guidé par des
 aimants**. Chacune de ces règles est née d'un bug de la précédente, et il fallait les six ensemble
 pour que l'aller-retour reste exact :

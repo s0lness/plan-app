@@ -1,13 +1,13 @@
 # 0015 - Sept boutons, et des curseurs qui ne parlent plus
 
-Status: accepted, 2026-09-02. Lot 6 de `docs/simplification-2026-09-02.md`, dernier de la série.
+Status: accepted, 2026-09-02. Lot 6 de l'étude du 02/09 (`git show 3f8d0c1^:docs/simplification-2026-09-02.md`), dernier de la série.
 Complète [0013](0013-une-action-un-chemin.md) sur deux points qu'elle avait délibérément laissés
 en suspens (le D tenu sur un mur, l'espacement égal), et retire un mécanisme que 0013 ne
 mentionnait pas: la bulle de curseur « / ».
 
 ## Contexte
 
-Le relevé de `docs/simplification-2026-09-02.md` §1 comptait **12 éléments** dans la barre
+Le relevé de l'étude du 02/09 (`git show 3f8d0c1^:docs/simplification-2026-09-02.md`) §1 comptait **12 éléments** dans la barre
 d'outils, contre 4 à 6 chez les planificateurs comparables. Deux causes distinctes:
 
 1. **Annuler, Refaire et Feedback occupaient une icône chacun** pour une action déjà accessible

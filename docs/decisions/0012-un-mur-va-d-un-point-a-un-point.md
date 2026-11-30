@@ -1,6 +1,6 @@
 # 0012 - Un mur va d'un point à un point
 
-Status: accepted, 2026-09-02. Lot 2 de `docs/simplification-2026-09-02.md`. **Renverse** le mur
+Status: accepted, 2026-09-02. Lot 2 de l'étude du 02/09 (`git show 3f8d0c1^:docs/simplification-2026-09-02.md`). **Renverse** le mur
 traversant et son champ `free`, **renverse** [0009](0009-une-avancee-s-arrete-sur-le-mur-de-la-piece.md)
 en entier, **retire la moitié « extension » de** [0007](0007-une-jonction-qui-se-romprait-est-pontee.md)
 (le pont reste), **garde** [0005](0005-un-suiveur-ne-bascule-jamais.md) mot pour mot, et finit ce que
@@ -9,7 +9,7 @@ aux ouvertures.
 
 ## Contexte
 
-Le relevé de `docs/simplification-2026-09-02.md` §3.2 nomme le mur « traversant » comme la deuxième
+Le relevé de l'étude du 02/09 (`git show 3f8d0c1^:docs/simplification-2026-09-02.md`) §3.2 nomme le mur « traversant » comme la deuxième
 source de lourdeur, après le sol qui traçait (lot 1, décision 0010) :
 
 > Un mur qui s'allonge tout seul jusqu'au prochain mur est un concept à nous, avec son état

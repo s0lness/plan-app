@@ -1,12 +1,12 @@
 # 0013 - Une action, un chemin
 
-Status: accepted, 2026-09-02. Lot 4 de `docs/simplification-2026-09-02.md`, en parallèle du lot 2
+Status: accepted, 2026-09-02. Lot 4 de l'étude du 02/09 (`git show 3f8d0c1^:docs/simplification-2026-09-02.md`), en parallèle du lot 2
 (géométrie des murs, non touché ici).
 
 ## Contexte
 
 Le propriétaire : « notre app est un peu clunky, et pourrait être simplifiée ». Le relevé
-(`docs/simplification-2026-09-02.md` §3.3) nomme la cause : **deux ou trois chemins par action**,
+(l'étude du 02/09 (`git show 3f8d0c1^:docs/simplification-2026-09-02.md`) §3.3) nomme la cause : **deux ou trois chemins par action**,
 chacun avec son propre raccourci. Poser un objet se faisait par glisser, par armer-puis-cliquer,
 ou par Entrée ; tourner se faisait par un curseur d'angle, un bouton, la touche R, ou le
 double-clic ; renommer se faisait par la fiche, le panneau, ou le double-clic. Le coût n'est pas le
@@ -59,7 +59,7 @@ meuble sont déjà affichées sur la sélection, la touche n'apportait plus rien
   ci-dessus) plutôt que par principe : le calcul pur et sa preuve restent, prêts à être rebranchés.
 - **Une case Name en lecture seule dans l'inspecteur**, pour ne pas perdre l'affichage du nom
   quand l'étiquette est masquée (option « Show names » décochée, ou objet trop petit). Rejeté :
-  le tableau final de l'inspecteur (`docs/simplification-2026-09-02.md` lot 4) ne liste aucun champ
+  le tableau final de l'inspecteur (l'étude du 02/09 (`git show 3f8d0c1^:docs/simplification-2026-09-02.md`) lot 4) ne liste aucun champ
   Name, et une case qui ne fait qu'afficher sans agir aurait été un chemin de plus à expliquer pour
   un besoin marginal.
 

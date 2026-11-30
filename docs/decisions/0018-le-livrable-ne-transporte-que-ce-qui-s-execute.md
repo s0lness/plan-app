@@ -29,7 +29,7 @@ Deux gardes font échouer le build si la compaction cesse d'être sûre : un `ur
 (`<pre>`, `<script>` en ligne, `<textarea>` non vide). Aujourd'hui il n'y en a aucun.
 
 **2. La cible esbuild passe de `es2019` à `es2020`.** La raison écrite pour `es2019`
-(`docs/reecriture.md` : « la source n'utilise ni `?.` ni `??`, vérifié, zéro occurrence dans
+(le récit de la réécriture, `git show 3f8d0c1^:docs/reecriture.md` : « la source n'utilise ni `?.` ni `??`, vérifié, zéro occurrence dans
 `src/js/` ») portait sur l'ancien client. Le client typé en compte **1 480** sur 54 fichiers, toutes
 réécrites en cascades de ternaires pour rien. `?.`, `??` et `??=` sont natifs depuis Chrome 80 et
 Safari 13.4, donc sur l'iPhone du foyer.

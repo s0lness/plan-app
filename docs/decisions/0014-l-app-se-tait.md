@@ -1,10 +1,10 @@
 # 0014 - L'app se tait
 
-Status: accepted, 2026-09-02. Lot 5 de `docs/simplification-2026-09-02.md`.
+Status: accepted, 2026-09-02. Lot 5 de l'étude du 02/09 (`git show 3f8d0c1^:docs/simplification-2026-09-02.md`).
 
 ## Contexte
 
-Le relevé (`docs/simplification-2026-09-02.md` §1 et §3.4) : 72 toasts et 33 bannières, 105 sites
+Le relevé (l'étude du 02/09 (`git show 3f8d0c1^:docs/simplification-2026-09-02.md`) §1 et §3.4) : 72 toasts et 33 bannières, 105 sites
 de message au total, avec un système de bannières throttlé par TEXTE et des astuces une fois. **L'app
 parle trop**: une app qui doit expliquer un geste au moment où on le fait, c'est un geste qui n'est
 pas évident. Les planificateurs comparables (Sweet Home 3D, Floorplanner, RoomSketcher…) sont muets

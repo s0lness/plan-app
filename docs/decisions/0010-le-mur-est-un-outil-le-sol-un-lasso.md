@@ -1,12 +1,12 @@
 # 0010 - Le mur redevient un outil, le sol redevient un lasso
 
 Status: accepted, 2026-09-02. **Renverse** la PR #25 (« le mode murs n'existe plus ») et la PR #24
-(« on survole un mur pour le manipuler »). Lot 1 de `docs/simplification-2026-09-02.md`.
+(« on survole un mur pour le manipuler »). Lot 1 de l'étude du 02/09 (`git show 3f8d0c1^:docs/simplification-2026-09-02.md`).
 
 ## Contexte
 
 Le propriétaire : « notre app est un peu clunky, et pourrait être simplifiée ». Le relevé
-(`docs/simplification-2026-09-02.md` §1) donne le chiffre qui tranche : **9 des 20 PR d'août
+(l'étude du 02/09 (`git show 3f8d0c1^:docs/simplification-2026-09-02.md`) §1) donne le chiffre qui tranche : **9 des 20 PR d'août
 portent sur les murs**, et sept d'entre elles ne corrigent qu'une seule chose, la façon dont on
 attrape un mur.
 
