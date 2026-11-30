@@ -56,6 +56,7 @@ import { brancherPlans } from "./panneaux/plans.ts";
 import { brancherPartage } from "./panneaux/partage.ts";
 import { brancherRetour } from "./panneaux/retour.ts";
 import { brancherMesure } from "./mesure/mesure.ts";
+import { brancherDistances } from "./mesure/distances.ts";
 import { brancherExport } from "./exportation/exportation.ts";
 import { brancherCirculation } from "./circulation/circulation.ts";
 import { brancherOptions, direPlanIllisible } from "./app/options.ts";
@@ -197,6 +198,7 @@ function amorcer(): { ctx: Contexte; fil: Fil } {
   brancherPartage(ctx);
   brancherRetour();
   brancherMesure(ctx);
+  brancherDistances(ctx);
   brancherExport(ctx);
   // VERBATIM AND LAST: the Circulation engine is neither touched nor reordered (§7.4).
   brancherCirculation(ctx);

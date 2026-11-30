@@ -3,9 +3,11 @@
 // ("retour-utilisateur") gives it, and the household door, a way to report something back.
 //
 // THE BUTTON IS NEVER HIDDEN. Unlike `ouvrirPartage` (Share) and the Invite button, which are
-// hidden or bounce with a toast off `!SYNC_ON` / off the household door, `#btnFeedback`
-// (html/02-scene.html) stays visible on BOTH doors and in the local-only sandbox (file://, the
-// claude.ai artifact): the button is not the thing that can fail here, SENDING is. `envoyer()`
+// hidden or bounce with a toast off `!SYNC_ON` / off the household door, `#btnFeedback` (the rail's
+// File menu, `html/01-coque-rail.html` — moved out of the toolbar in the 2026-08 rail pass, an
+// infrequent action doesn't need a permanent seat) stays reachable on BOTH doors and in the
+// local-only sandbox (file://, the claude.ai artifact): the button is not the thing that can fail
+// here, SENDING is. `envoyer()`
 // below is where that distinction is made, and it NEVER clears the textarea on anything but a
 // confirmed 200 — losing what someone already typed because a request failed is the one thing
 // this feature must never do (see the batch's own instructions).

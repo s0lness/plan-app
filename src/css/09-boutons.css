@@ -12,6 +12,12 @@
   .btn.sm{padding:6px 8px;font-size:11.5px}
   .btn.wide{width:100%}
   .btn[hidden]{display:none}   /* explicit .btn display would otherwise override the hidden attr */
+  /* Generic small badge carried INSIDE a toolbar button (Circulation's score, Distances' current
+     state): the base look lives here since more than one button uses it now; per-severity colors
+     for Circulation stay in css/13, scoped to `.flowtoggle .pill`. */
+  .pill{font-family:var(--mono);font-size:11px;font-weight:650;font-variant-numeric:tabular-nums;
+    padding:2px 7px;border-radius:20px;color:#fff;background:var(--muted);line-height:1.4}
+  .pill[hidden]{display:none}
   /* segmented two-button mode control (Meubles | Murs) */
   .seg{display:inline-flex;align-items:stretch}
   .seg .btn{border-radius:0;margin-left:-1px}

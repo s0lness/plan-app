@@ -313,24 +313,40 @@ export function liveAnalyze(): void {
 }
 
 // ---- flow toolbar / panel wiring ----
+// RAIL PASS (2026-08): "Show circulation" (the floor shading + routes, `opts.overlay`) and
+// "Circulation" (the score panel, `opts.flow`) used to be TWO buttons with near-identical labels
+// doing different things, and the shading had little value on its own: without the panel open
+// there is no legend for what red/amber/green MEANS and no score to explain, so in practice they
+// were always switched on together anyway. `setCirculation` drives both `opts` fields from the
+// SAME toggle; the two setters below stay (their own tests and this module's other callers, e.g.
+// `analyzeNow`, still reason about one flag at a time), they are simply never reached from the
+// toolbar as two independent clicks any more. A plan saved by an older client with the two flags
+// out of sync (panel open, shading off, or the reverse) is normalized to "on" the first time this
+// runs, rather than leaving a control that says one thing and shows another.
 export function setFlowOpen(on: boolean): void {
   FL.ctx.etat.opts.flow = on;
   E("flowpanel").hidden = !on;
   (document.querySelector(".app") as HTMLElement).classList.toggle("flow-open", on);
-  E("btnFlow").setAttribute("aria-pressed", on ? "true" : "false");
-  E("btnFlow").classList.toggle("pri", on);
   // the floating-panel column (inspector + sheet) shifts over when Circulation takes the right side
   E("sidePanels").style.right = on ? "296px" : "16px";
-  save(FL.ctx);
   render(FL.ctx);   // keep transform; stage width changed but we don't force a refit
-  if (on) analyzeNow(); else renderFlow();
 }
 export function setOverlay(on: boolean): void {
   FL.ctx.etat.opts.overlay = on;
-  E("btnOverlay").setAttribute("aria-pressed", on ? "true" : "false");
-  E("btnOverlay").classList.toggle("pri", on);
+}
+function syncFlowButton(on: boolean): void {
+  E("btnFlow").setAttribute("aria-pressed", on ? "true" : "false");
+  E("btnFlow").classList.toggle("pri", on);
+}
+/** The ONE toggle the toolbar drives: panel and shading move together. Called only from
+ *  `brancherCirculation` below (the click/close handlers); not exported, `setFlowOpen`/
+ *  `setOverlay` above remain the sonde-facing single-flag primitives (`sonde-flow.ts`). */
+function setCirculation(on: boolean): void {
+  setFlowOpen(on);
+  setOverlay(on);
+  syncFlowButton(on);
   save(FL.ctx);
-  if (on) analyzeNow(); else drawOverlay();
+  if (on) analyzeNow(); else { renderFlow(); drawOverlay(); }
 }
 
 /**
@@ -372,9 +388,8 @@ export function brancherCirculation(ctx: Contexte): void {
     apresRenduFlow();
   };
 
-  E("btnFlow").addEventListener("click", () => setFlowOpen(!ctx.etat.opts.flow));
-  E("flowClose").addEventListener("click", () => setFlowOpen(false));
-  E("btnOverlay").addEventListener("click", () => setOverlay(!ctx.etat.opts.overlay));
+  E("btnFlow").addEventListener("click", () => setCirculation(!ctx.etat.opts.flow));
+  E("flowClose").addEventListener("click", () => setCirculation(false));
   // TV inches: same guard as dimension fields. Clearing the field RESETS the rule
   // to its default (it's an optional setting), a value outside 10..120 inches is refused
   // and stated, never silently defaulted.
@@ -389,16 +404,20 @@ export function brancherCirculation(ctx: Contexte): void {
   // ---- restored UI state (js/46-init) --------------------------------------------------------
   // The `.flow-open` class is set BEFORE the framing (main.ts calls `fitView` after us): the
   // framing must account for the right-hand column, otherwise the plan overflows the viewport.
-  E("flowpanel").hidden = !ctx.etat.opts.flow;
-  (document.querySelector(".app") as HTMLElement).classList.toggle("flow-open", !!ctx.etat.opts.flow);
-  E("btnFlow").setAttribute("aria-pressed", ctx.etat.opts.flow ? "true" : "false");
-  E("btnFlow").classList.toggle("pri", !!ctx.etat.opts.flow);
-  E("btnOverlay").setAttribute("aria-pressed", ctx.etat.opts.overlay ? "true" : "false");
-  E("btnOverlay").classList.toggle("pri", !!ctx.etat.opts.overlay);
+  // NORMALIZE: a plan saved before the two buttons merged may carry `flow` and `overlay` out of
+  // sync (one on, the other off) — the merged toolbar control can only show ONE state, so treat
+  // either flag being on as "on" and bring both into agreement, rather than showing a button that
+  // says off while the shading is still painted, or the reverse.
+  const on = !!(ctx.etat.opts.flow || ctx.etat.opts.overlay);
+  ctx.etat.opts.flow = on;
+  ctx.etat.opts.overlay = on;
+  E("flowpanel").hidden = !on;
+  (document.querySelector(".app") as HTMLElement).classList.toggle("flow-open", on);
+  syncFlowButton(on);
   // The two floating panels are STACKED in a column: it's that column we shift when the
   // Circulation panel takes the right side of the screen, versus the inspector alone.
-  E("sidePanels").style.right = ctx.etat.opts.flow ? "296px" : "16px";
+  E("sidePanels").style.right = on ? "296px" : "16px";
   // Panel open: we analyze right away (the panel would be empty for 180 ms). Panel closed: the
   // pill can wait for the first render()'s debounce, startup doesn't pay the 30-50 ms.
-  if (ctx.etat.opts.flow || ctx.etat.opts.overlay) analyzeNow(); else scheduleAnalysis();
+  if (on) analyzeNow(); else scheduleAnalysis();
 }

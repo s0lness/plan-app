@@ -31,6 +31,7 @@ import {
   mesuresPosees, resetMeasurePending, setMeasureMode, snapMeasurePoint,
   type PointAccroche, type PointMesure, type Segment,
 } from "./mesure/mesure.ts";
+import { distMode, setDistMode, type DistMode } from "./mesure/distances.ts";
 import {
   allBlockerAABBsApt, clearCursorGuides, cursorDistances, drawCursorGuides, type BoiteObstacle,
 } from "./mesure/guides-curseur.ts";
@@ -82,6 +83,11 @@ export interface SondeExport {
   clearMeasures(): void;
   drawMeasures(): void;
   allPieceCornersApt(): PointMesure[];
+
+  // ---- Distances toggle (absorbed the toolbar's old Measure button, see mesure/distances.ts) ----
+  setDistMode(m: DistMode): void;
+  readonly distMode: DistMode;
+  distGuideCount(): number;
 
   // ---- cursor-distance probe ----
   cursorDistances(ax: number, ay: number): { dir: string; dist: number }[];
@@ -148,6 +154,10 @@ export function sondeExport(ctx: Contexte): SondeExport {
     clearMeasures: () => clearMeasures(ctx),
     drawMeasures: () => drawMeasures(ctx),
     allPieceCornersApt: () => allPieceCornersApt(ctx),
+
+    setDistMode: (m: DistMode) => setDistMode(ctx, m),
+    get distMode() { return distMode(); },
+    distGuideCount: () => document.querySelectorAll(".dist-guides .glab").length,
 
     cursorDistances: (ax: number, ay: number) => cursorDistances(ctx, ax, ay).map((g) => ({ dir: g.dir, dist: Math.round(g.dist) })),
     drawCursorGuidesNow(ax: number, ay: number) {

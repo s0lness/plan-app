@@ -21,7 +21,6 @@ import { clearSel } from "../rendu/selection.ts";
 import {
   TOUCH_DRAG_THRESH, isTouchEvt, measureMode, setMeasureModeFlag, touchPts,
 } from "../gestes/etat-pointeur.ts";
-import { setWallsMode } from "../gestes/murs.ts";
 import { armGesture } from "../gestes/sortie.ts";
 import { clearCursorGuides, drawCursorGuides, scheduleCursorGuides } from "./guides-curseur.ts";
 
@@ -184,12 +183,12 @@ export function brancherMesure(ctx: Contexte): void {
     if (!measureMode()) clearCursorGuides();   // stale hovers; they come back on the next move
   };
 
-  // Tool toggle. Exclusive with Walls mode: measuring is a READ-ONLY overlay of the
-  // Furniture context.
-  $("btnMeasure")?.addEventListener("click", () => {
-    if (!measureMode() && ctx.wallsMode) setWallsMode(ctx, false);
-    setMeasureMode(ctx, !measureMode());
-  });
+  // NO TOOLBAR TRIGGER HERE ANY MORE (rail pass, 2026-08): `#btnMeasure` now drives the Distances
+  // toggle (`mesure/distances.ts`), which absorbed this tool's toolbar seat. `setMeasureMode` and
+  // `measureClickApt` are untouched and stay reachable through the sonde (`__plan`, see
+  // `sonde-export.ts`) — `tests/textes-lisibles.ts` exercises this tape DIRECTLY, never through a
+  // click — so the manual two-point measurement keeps working for whoever calls it, it simply has
+  // no UI entry point left to duplicate the new toggle's job.
 
   // Live rubber band between the two clicks, and cursor-distance probe.
   ctx.viewport.addEventListener("pointermove", (e) => {

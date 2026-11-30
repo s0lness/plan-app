@@ -178,13 +178,18 @@ export function drawAlignLines(ctx: Contexte, al: Alignement | null | undefined)
   if (al.y) mkline(al.y.x0, al.y.line, al.y.x1, al.y.line);
 }
 
-/** Draw up-to-4 axis guides from the dragged piece p to the nearest obstacle (piece or wall) each side. */
-export function drawGuides(
+/**
+ * Builds up-to-4 axis guide elements (piece p to the nearest obstacle each side) INTO `cont`,
+ * without touching the DOM tree and without clearing anything: the caller owns `cont`'s lifecycle.
+ * Extracted so the Distances toggle (`mesure/distances.ts`) can lay out several pieces' guides
+ * into ONE shared container ("whole plan dimensioned") the same way `drawGuides` lays out one.
+ */
+export function appendPieceGuideEls(
   ctx: Contexte,
   p: Meuble,
+  cont: HTMLElement,
   snapDir: { x: number; y: number } | null | undefined,
 ): void {
-  clearGuides(ctx);
   if (isWallMount(p.type)) return;   // wall-stuck pieces use their own along-wall guides
   const P = ctx.etat.plan;
   const calques = ctx.etat.opts;
@@ -203,7 +208,6 @@ export function drawGuides(
     const t = TYPEMAP[q.type]; if (t && (t.opening || t.wallMount || t.soft)) continue;
     cands.push(pieceAABB(q));
   }
-  const cont = document.createElement("div"); cont.className = "guides";
   // dir: [axis, sign]; vertical dirs need x-overlap, horizontal need y-overlap
   const specs: { dir: string; axis: "x" | "y"; sign: number }[] = [
     { dir: "up",    axis: "y", sign: -1 },
@@ -240,6 +244,17 @@ export function drawGuides(
     if (gap > 400 || gap < 1) continue;
     addGuideLine(ctx, cont, a, b, Math.round(gap) + " cm", sp.axis);
   }
+}
+
+/** Draw up-to-4 axis guides from the dragged piece p to the nearest obstacle (piece or wall) each side. */
+export function drawGuides(
+  ctx: Contexte,
+  p: Meuble,
+  snapDir: { x: number; y: number } | null | undefined,
+): void {
+  clearGuides(ctx);
+  const cont = document.createElement("div"); cont.className = "guides";
+  appendPieceGuideEls(ctx, p, cont, snapDir);
   if (cont.children.length) { const host = focusEl(ctx); if (host) host.appendChild(cont); }
 }
 
@@ -259,13 +274,14 @@ export function drawGuides(
  * NORMAL, stopping at the first wall or outline edge (`v5RayHits`, the exact primitive
  * `v5ThroughWall` already uses to decide how far a THROUGH wall would reach) — read here without
  * writing anything back. Reads `ctx.etat.plan`; touches no history, no save, no op.
+ *
+ * `appendWallGuideEls` is the pure builder (same split as `appendPieceGuideEls` above), so the
+ * Distances toggle can lay out every wall's guides into ONE shared container.
  */
-export function drawWallGuides(ctx: Contexte, w: Mur): void {
-  clearGuides(ctx);
+export function appendWallGuideEls(ctx: Contexte, w: Mur, cont: HTMLElement): void {
   const P = ctx.etat.plan;
   const s = v5Seg(w);
   if (!s.L) return;
-  const cont = document.createElement("div"); cont.className = "guides";
   addGuideSeg(ctx, cont, { x: w.a[0], y: w.a[1] }, { x: w.b[0], y: w.b[1] }, Math.round(s.L) + " cm");
   const mx = (w.a[0] + w.b[0]) / 2, my = (w.a[1] + w.b[1]) / 2;
   for (const sign of [1, -1] as const) {
@@ -276,6 +292,12 @@ export function drawWallGuides(ctx: Contexte, w: Mur): void {
     if (t < 1 || t > 2000) continue;   // nothing in reach, or a barrier too far to be useful
     addGuideSeg(ctx, cont, { x: mx, y: my }, { x: mx + nx * t, y: my + ny * t }, Math.round(t) + " cm");
   }
+}
+
+export function drawWallGuides(ctx: Contexte, w: Mur): void {
+  clearGuides(ctx);
+  const cont = document.createElement("div"); cont.className = "guides";
+  appendWallGuideEls(ctx, w, cont);
   if (cont.children.length) { const host = focusEl(ctx); if (host) host.appendChild(cont); }
 }
 

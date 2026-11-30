@@ -4,11 +4,28 @@
   <aside class="rail">
     <div class="brand">
       <h1><span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3.5h17v17h-6.5"/><path d="M9.5 20.5h-6v-17"/><path d="M14 3.5v9.5H3.5"/></svg></span><span class="plan-name" id="planName" title="Double-click to rename this plan">Flat plan</span></h1>
+      <!-- The plan readout LEFT THE TOOLBAR (rail pass, 2026-08): dimensions, scale, total area and
+           room count are information about the apartment, not a tool, so they belong next to its
+           name rather than floating mid-toolbar where they used to get truncated at narrower
+           widths. `rendu/vue.ts#updateReadout` fills these by id, unchanged. -->
+      <div class="brand-readout">
+        <span class="scale" id="scaleReadout">–</span>
+        <span class="area-chip" id="areaChip"></span>
+      </div>
     </div>
 
     <div class="grp">
-      <h2>Rooms</h2>
-      <div class="rooms" id="roomsList"></div>
+      <!-- Collapsible (rail pass, 2026-08): the room list used to eat half the rail's height for
+           something consulted rarely, at the expense of the furniture palette below it, used every
+           session. The total area and room count are ALREADY visible in the header above, so
+           collapsing this list loses no information, only the per-room detail. Personal setting
+           (`opts.roomsCollapsed`), wired in `app/options.ts`. -->
+      <button class="grp-head" id="roomsToggle" type="button" aria-expanded="false" aria-controls="roomsList">
+        <h2>Rooms</h2>
+        <span class="grp-count" id="roomsCount"></span>
+        <span class="cv" aria-hidden="true">▾</span>
+      </button>
+      <div class="rooms" id="roomsList" hidden></div>
     </div>
 
     <div class="grp">
@@ -53,6 +70,11 @@
         <button class="btn" id="btnFurni" role="menuitem">Furniture list…</button>
         <button class="btn" id="btnExportPNG" role="menuitem">Export as PNG</button>
         <button class="btn" id="btnPrint" role="menuitem">Print / PDF</button>
+        <hr class="fm-sep" role="separator">
+        <!-- Moved out of the toolbar (rail pass, 2026-08): an infrequent action doesn't need a
+             permanent seat next to Undo/Redo. Still reachable from BOTH doors and the local-only
+             sandbox — `panneaux/retour.ts` never hid it, it only used to live somewhere else. -->
+        <button class="btn" id="btnFeedback" role="menuitem" type="button">Send feedback…</button>
         <hr class="fm-sep" role="separator">
         <button class="btn dgr" id="btnClear" role="menuitem">Remove all furniture</button>
       </div>

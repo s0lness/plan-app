@@ -1,24 +1,26 @@
   /* ---------- stage ---------- */
   .stage{display:flex;flex-direction:column;min-width:0;position:relative}
   .toolbar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel);min-width:0;flex-wrap:nowrap}
-  .toolbar .scale{font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:12ch;flex:0 1 auto}
   .toolbar .spacer{flex:1 1 auto;min-width:0}
+  /* GROUPED BY INTENT (rail pass, 2026-08): a thin rule between clusters (history | mode | view
+     & measure … collaboration | help) instead of letting buttons of unrelated purpose run
+     together at the same gap as buttons of the same group. `align-self:stretch` on a flex row
+     makes a 1px-wide child span the toolbar's own height without a fixed number. */
+  .tb-sep{width:1px;align-self:stretch;background:var(--line-strong);flex:none;margin:3px 0}
   /* collapsible toolbar buttons: text label by default, icon-only fallback at tight widths.
      .tb-ico stays hidden until a media query flips to icon-only (label -> display:none, icon -> inline). */
   .tb-ico{display:none}
   .toolbar .btn.sm,.toolbar .seg .btn.sm{white-space:nowrap;flex:none}
   /* Progressive collapse between the desktop layout and the 820px mobile block.
-     Order (widest->narrowest): drop scale text, then area chip, then buttons -> icon-only,
-     then (last resort) allow the toolbar to wrap to a 2nd row. */
-  @media (max-width:1400px){ .toolbar .scale{max-width:9ch} }
-  @media (max-width:1240px){ .toolbar .scale{display:none} }
+     Order (widest->narrowest): buttons -> icon-only, then (last resort) allow the toolbar to
+     wrap to a 2nd row. The dimensions/scale/area readout no longer lives here (moved to the
+     rail header, `.brand-readout`), so there is nothing left to drop first. */
   @media (max-width:1120px){
     /* icon-only for the wordy action buttons; keep the seg (Meubles/Murs) readable */
-    #btnFit .tb-label,#btnMeasure .tb-label,#btnOverlay .tb-label,#btnFlow .tb-label{display:none}
-    #btnFit .tb-ico,#btnMeasure .tb-ico,#btnOverlay .tb-ico,#btnFlow .tb-ico{display:inline}
-    #btnFit,#btnMeasure,#btnOverlay,#btnFlow{padding:6px 9px}
+    #btnFit .tb-label,#btnMeasure .tb-label,#btnFlow .tb-label{display:none}
+    #btnFit .tb-ico,#btnMeasure .tb-ico,#btnFlow .tb-ico{display:inline}
+    #btnFit,#btnMeasure,#btnFlow{padding:6px 9px}
   }
-  @media (max-width:960px){ .toolbar .area-chip{display:none} }
   @media (max-width:900px){
     /* very tight (but still >820 non-touch): allow one wrap as the final fallback */
     .toolbar{flex-wrap:wrap;row-gap:6px}

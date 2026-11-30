@@ -22,13 +22,11 @@
     .rail-scrim{display:block;position:fixed;inset:0;z-index:300;background:rgba(20,24,24,.32);
       opacity:0;pointer-events:none;transition:opacity .22s ease}
     .app.rail-open .rail-scrim{opacity:1;pointer-events:auto}
-    /* toolbar: allow wrap + condense; drop the scale/area readouts to keep it one tidy row */
+    /* toolbar: allow wrap + condense */
     .toolbar{flex-wrap:wrap;gap:6px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top))}
-    .toolbar .scale{display:none}
-    .toolbar .area-chip{display:none}
     /* keep the wordy buttons icon-only on phones (label hidden, icon shown) */
-    #btnFit .tb-label,#btnMeasure .tb-label,#btnOverlay .tb-label,#btnFlow .tb-label{display:none}
-    #btnFit .tb-ico,#btnMeasure .tb-ico,#btnOverlay .tb-ico,#btnFlow .tb-ico{display:inline}
+    #btnFit .tb-label,#btnMeasure .tb-label,#btnFlow .tb-label{display:none}
+    #btnFit .tb-ico,#btnMeasure .tb-ico,#btnFlow .tb-ico{display:inline}
     /* the panels column becomes a full-width bottom sheet (the two stay stacked) */
     .side-panels{left:8px;right:8px;width:auto;top:64px;
       bottom:calc(8px + env(safe-area-inset-bottom))}

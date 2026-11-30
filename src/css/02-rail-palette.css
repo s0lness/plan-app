@@ -5,9 +5,27 @@
   .brand h1{margin:0;font-size:15px;font-weight:650;letter-spacing:.2px;display:flex;align-items:center;gap:8px}
   .brand .mk{width:19px;height:19px;flex:none;display:block;color:var(--accent)}
   .brand .mk svg{display:block;width:100%;height:100%}
+  /* The plan readout (rail pass, 2026-08): moved out of the toolbar, where it used to float mid-bar
+     and get truncated at narrower widths. Information about the apartment belongs next to its
+     name, not among the buttons; `#scaleReadout`/`#areaChip` keep the SAME ids and classes, only
+     `rendu/vue.ts#updateReadout` fills them, unchanged. Wraps rather than truncates: the header has
+     the room the toolbar never had. */
+  .brand-readout{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:6px}
+  .brand-readout .scale{font-family:var(--mono);font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .brand-readout .area-chip{font-family:var(--mono);font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 
   .grp{padding:14px 16px;border-bottom:1px solid var(--line)}
   .grp h2{margin:0 0 10px;font-size:11px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  /* Collapsible group header (Rooms, rail pass 2026-08): reuses the palette category's chevron
+     convention (`.cv`, rotate -90deg collapsed) rather than inventing a second one. */
+  .grp-head{display:flex;align-items:center;gap:6px;width:100%;background:transparent;border:0;
+    padding:0;margin:0 0 10px;cursor:pointer;text-align:left;border-radius:var(--radius-control)}
+  #roomsToggle h2{margin:0}
+  .grp-head:hover h2{color:var(--muted)}
+  .grp-head:focus-visible{outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+  .grp-head .grp-count{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums}
+  .grp-head .cv{display:inline-block;font-size:9px;line-height:1;color:var(--faint);transition:transform .12s}
+  .grp-head[aria-expanded="false"] .cv{transform:rotate(-90deg)}
 
   .dims{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .field{display:flex;flex-direction:column;gap:4px}

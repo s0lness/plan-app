@@ -30,6 +30,10 @@ export function renderRoomChips(ctx: Contexte, force?: boolean): void {
   if (!el) return;
   const sig = roomChipsSig(ctx);
   const nb = ((ctx.etat.plan && ctx.etat.plan.cells) || []).length;
+  // The count badge on the (possibly collapsed) header: cheap enough to set every call, and it's
+  // the one piece of the room list still worth seeing while the list itself is folded away.
+  const count = $("roomsCount");
+  if (count) count.textContent = String(nb);
   if (!force && sig === _chipsSig && el.childElementCount === nb) return;
   _chipsSig = sig;
   el.innerHTML = "";

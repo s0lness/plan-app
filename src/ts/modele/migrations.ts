@@ -190,17 +190,25 @@ export interface Options {
    * the other sorts by room, without either one forcing the other.
    */
   palBy: "room" | "kind";
+  /**
+   * THE RAIL PASS (2026-08). The room list used to eat half the rail's height for something
+   * consulted rarely; the total area and room count moved to the header (`updateReadout`), so the
+   * rail's own list can default COLLAPSED without losing that count anywhere. A personal setting,
+   * like the layers: it never travels through the shared plan.
+   */
+  roomsCollapsed: boolean;
 }
 
 const DEFAULT_OPTS: Options = {
   snap: true, labels: true, flow: false, overlay: false, tvIn: null, collapsedCats: [],
-  layFurn: true, layLight: true, layPlug: true, palBy: "room",
+  layFurn: true, layLight: true, layPlug: true, palBy: "room", roomsCollapsed: true,
 };
 
 export function cleanOpts(opts: Partial<Options> | null | undefined): Options {
   const o: Options & { floor?: unknown } = Object.assign({}, DEFAULT_OPTS, opts || {});
   delete o.floor; // the floor is a CELL property, never a setting
   o.collapsedCats = Array.isArray(o.collapsedCats) ? o.collapsedCats.filter((c) => typeof c === "string") : [];
+  o.roomsCollapsed = !!o.roomsCollapsed;
   // An unknown value (old setting, hand-edited file) falls back to the default instead of
   // breaking the palette's construction.
   if (o.palBy !== "kind") o.palBy = "room";

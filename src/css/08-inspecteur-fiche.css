@@ -141,12 +141,16 @@
   .rc-warn.on{display:block}
   .rc-actions{display:grid;grid-template-columns:1fr;gap:6px}
 
-  /* ---- live distance guides (ephemeral, drawn during drag) ---- */
-  .guides{position:absolute;left:0;top:0;pointer-events:none;z-index:60}
-  .guides .gline{position:absolute;background:none}
-  .guides .gline.h{border-top:1px dashed var(--muted)}
-  .guides .gline.v{border-left:1px dashed var(--muted)}
-  .guides .glab{position:absolute;font-family:var(--mono);font-size:11px;color:var(--muted);
+  /* ---- live distance guides (ephemeral, drawn during drag: `.guides`, `gestes/guides.ts`) ----
+     `.dist-guides` (`mesure/distances.ts`) shares the exact same look: it is the PERSISTENT
+     Distances toggle's own container, deliberately a different class so the many `clearGuides()`
+     call sites sprinkled through every gesture's exit path (which target `.guides` only) never
+     wipe it out from under a toggle the user turned on. */
+  .guides,.dist-guides{position:absolute;left:0;top:0;pointer-events:none;z-index:60}
+  .guides .gline,.dist-guides .gline{position:absolute;background:none}
+  .guides .gline.h,.dist-guides .gline.h{border-top:1px dashed var(--muted)}
+  .guides .gline.v,.dist-guides .gline.v{border-left:1px dashed var(--muted)}
+  .guides .glab,.dist-guides .glab{position:absolute;font-family:var(--mono);font-size:11px;color:var(--muted);
     font-variant-numeric:tabular-nums;background:var(--bg);padding:0 5px;border-radius:4px;
     white-space:nowrap;transform:translate(-50%,-50%);line-height:1.5}
 

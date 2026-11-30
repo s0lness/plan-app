@@ -101,6 +101,23 @@ export function brancherOptions(ctx: Contexte): void {
   syncLayerToggles(ctx);
   ctx.gestes.syncLayerToggles = () => syncLayerToggles(ctx);
 
+  // ---- the Rooms group, collapsible (rail pass, 2026-08) -----------------------------------------
+  // PERSONAL setting like the palette's collapsed categories: `saveOpts`, never `save`.
+  const roomsToggle = $("roomsToggle"), roomsList = $("roomsList");
+  if (roomsToggle && roomsList) {
+    const applyRoomsCollapsed = (collapsed: boolean): void => {
+      roomsList.hidden = collapsed;
+      roomsToggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    };
+    applyRoomsCollapsed(!!ctx.etat.opts.roomsCollapsed);
+    roomsToggle.addEventListener("click", () => {
+      const collapsed = !ctx.etat.opts.roomsCollapsed;
+      ctx.etat.opts.roomsCollapsed = collapsed;
+      saveOpts(ctx);
+      applyRoomsCollapsed(collapsed);
+    });
+  }
+
   // ---- the palette search clear button (transient: no history, no persistence) -------------------
   const inp = box("palSearch"), x = $("palSearchX");
   if (inp) {

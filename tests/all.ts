@@ -62,6 +62,8 @@ const SUITES: EntreeSuite[] = [
   { f: "tests/chaise-dossier-geste.ts",    chrome: 1 },   // REAL MOUSE: a chair docked against a table faces it (backrest outward), relative to the table's OWN rotation, round trip exact
 
   { f: "tests/geste-ami.ts",               chrome: 1 },   // REAL MOUSE + KEYBOARD: Ctrl/Cmd no-grid drag, D-held dimensions peek
+  { f: "tests/distances-circulation.ts",   chrome: 1 },   // REAL MOUSE + KEYBOARD: the Distances 3-state toggle (absorbs Measure), D-held guides unaffected, the merged Circulation button
+  { f: "tests/barre-allegee.ts",           chrome: 1 },   // REAL MOUSE: the rail pass's own surface-reduction proof (toolbar button count, readout relocation, Feedback relocation)
   { f: "tests/chasse-usage.ts",            chrome: 1 },   // REAL MOUSE + KEYBOARD: re-grabbing a selected wall no longer deletes it, Escape mid-drag no longer wastes a Ctrl+Z
   { f: "tests/repli-conflit.ts",           chrome: 2 },
   { f: "tests/faces-pose-copie.ts",        chrome: 1 },

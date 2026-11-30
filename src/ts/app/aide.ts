@@ -21,6 +21,10 @@ const HINTS: Record<string, string> = {
   measure: "Click two points; the cursor shows the distances around it.",
   // Placement is a drag-and-drop: the click ARMS it. Said ONE time, on the first click on a thumbnail.
   pose: "You can also <b>drag the thumbnail</b> straight to its place.",
+  // Distances toggle (mesure/distances.ts): said once, the first time either "on" state is
+  // reached, never again — the whole point of a toggle over a held key is that it no longer
+  // needs explaining a second time.
+  distances: "Click again to dimension the <b>whole plan</b>, and once more to turn it off. Holding <b>D</b> still peeks at a single object.",
 };
 
 function hintsSeen(): Record<string, unknown> {
