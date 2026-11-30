@@ -182,7 +182,7 @@ await test("porte_invite_hote_different_reste_inconnue", () => {
 
 await test("identite_hote_inconnu_ignore_l_en_tete_direct", () => {
   const r = requeteVers("https://share.example.com/api/plan",
-    { "Cf-Access-Authenticated-User-Email": "sylve@example.com" });
+    { "Cf-Access-Authenticated-User-Email": "alex@example.com" });
   return expect(identiteFoyer(r, "inconnue") === "inconnu",
     "hors du foyer, même l'en-tête direct ne doit JAMAIS être cru");
 });
@@ -200,15 +200,15 @@ await test("identite_foyer_lit_normalement", () => {
   // Sanity check, so the two tests above are proven to test something REAL: on the household
   // door, the same header IS read.
   const r = requeteVers("https://plan.example.com/api/plan",
-    { "Cf-Access-Authenticated-User-Email": "sylve@example.com" });
-  return expect(identiteFoyer(r, "foyer") === "sylve@example.com",
+    { "Cf-Access-Authenticated-User-Email": "alex@example.com" });
+  return expect(identiteFoyer(r, "foyer") === "alex@example.com",
     "sur la porte foyer, l'en-tête Access doit être lu normalement");
 });
 
 await test("identite_foyer_retombe_sur_le_jwt", () => {
   const r = requeteVers("https://plan.example.com/api/plan",
-    { Cookie: "CF_Authorization=" + jwtForge("elise@example.com") });
-  return expect(identiteFoyer(r, "foyer") === "elise@example.com",
+    { Cookie: "CF_Authorization=" + jwtForge("sam@example.com") });
+  return expect(identiteFoyer(r, "foyer") === "sam@example.com",
     "sur la porte foyer, le repli JWT/cookie doit toujours fonctionner (verifié en amont par Access)");
 });
 
@@ -233,7 +233,7 @@ await test("identite_hote_invite_ignore_aussi_l_en_tete_direct", () => {
   // Same rule as "inconnue": a valid invite token is not an Access identity, and the "invite"
   // verdict must not become a second way to smuggle a household email through.
   const r = requeteVers("https://share.example.com/api/plan",
-    { "Cf-Access-Authenticated-User-Email": "sylve@example.com" });
+    { "Cf-Access-Authenticated-User-Email": "alex@example.com" });
   return expect(identiteFoyer(r, "invite") === "inconnu",
     "sur la porte invite, même l'en-tête direct ne doit JAMAIS être cru");
 });
@@ -285,12 +285,12 @@ await test("middleware_laisse_passer_le_statique_hote_inconnu", async () => {
 await test("middleware_ne_touche_rien_sur_la_porte_foyer", async () => {
   const env = { HOUSEHOLD_HOSTS: "plan.example.com" };
   const r = requeteVers("https://plan.example.com/api/plan",
-    { Host: "plan.example.com", "Cf-Access-Authenticated-User-Email": "sylve@example.com" });
+    { Host: "plan.example.com", "Cf-Access-Authenticated-User-Email": "alex@example.com" });
   const { appel, next } = fauxNext();
   await middleware(ctx(r, env, next));
   return expect(appel.appelee, "next() doit être appelé sur la porte foyer")
       && expect(appel.requete === null, "next() est appelé SANS argument sur le foyer : rien n'est réécrit")
-      && expect(r.headers.get("Cf-Access-Authenticated-User-Email") === "sylve@example.com",
+      && expect(r.headers.get("Cf-Access-Authenticated-User-Email") === "alex@example.com",
         "et l'en-tête d'origine n'est pas altéré");
 });
 
@@ -298,9 +298,9 @@ await test("middleware_retire_les_en_tetes_cf_access_et_seulement_cf_authorizati
   const env = { HOUSEHOLD_HOSTS: "plan.example.com" };
   const r = requeteVers("https://share.example.com/", {
     Host: "share.example.com",
-    "Cf-Access-Authenticated-User-Email": "sylve@example.com",
-    "Cf-Access-Jwt-Assertion": jwtForge("sylve@example.com"),
-    Cookie: "other=stays; CF_Authorization=" + jwtForge("sylve@example.com") + "; foo=bar",
+    "Cf-Access-Authenticated-User-Email": "alex@example.com",
+    "Cf-Access-Jwt-Assertion": jwtForge("alex@example.com"),
+    Cookie: "other=stays; CF_Authorization=" + jwtForge("alex@example.com") + "; foo=bar",
   });
   const { appel, next } = fauxNext();
   await middleware(ctx(r, env, next));
@@ -396,9 +396,9 @@ await test("middleware_invite_retire_les_en_tetes_access", async () => {
     const r = requeteVers("https://share.example.com" + chemin, {
       Host: "share.example.com",
       Upgrade: "websocket",
-      "Cf-Access-Authenticated-User-Email": "sylve@example.com",
-      "Cf-Access-Jwt-Assertion": jwtForge("sylve@example.com"),
-      Cookie: "other=stays; CF_Authorization=" + jwtForge("sylve@example.com"),
+      "Cf-Access-Authenticated-User-Email": "alex@example.com",
+      "Cf-Access-Jwt-Assertion": jwtForge("alex@example.com"),
+      Cookie: "other=stays; CF_Authorization=" + jwtForge("alex@example.com"),
     });
     const { appel, next } = fauxNext();
     await middleware(ctx(r, ENV_INVITE, next));
@@ -467,7 +467,7 @@ await test("plan_get_refuse_la_porte_inconnue", async () => {
   // exception, pas un 403. C'est la preuve que le refus vient en premier.
   const res = await planGet({
     request: requetePour("https://autre.example.com/api/plan?p=main", HOTE_INCONNU, "GET",
-      undefined, { "Cf-Access-Authenticated-User-Email": "sylve@example.com" }),
+      undefined, { "Cf-Access-Authenticated-User-Email": "alex@example.com" }),
     env: ENV_HOTES,
   } as DonneeDynamique);
   const corps = await res.json<DonneeDynamique>();
@@ -515,7 +515,7 @@ await test("err_borne_le_debit_via_le_compteur_partage", async () => {
   const { env, lignes } = fauxDbErreurs();
   const envoyer = () => errPost({
     request: requetePour("https://plan.example.com/api/err", "plan.example.com", "POST", { msg: "boucle" },
-      { "Cf-Access-Authenticated-User-Email": "sylve@example.com" }),
+      { "Cf-Access-Authenticated-User-Email": "alex@example.com" }),
     env,
   } as DonneeDynamique);
   const codes: number[] = [];

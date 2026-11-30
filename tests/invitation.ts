@@ -52,7 +52,7 @@ function base() {
   return { db, env: { ...env, ...HOTES_ENV } };
 }
 
-const inserePlan = (db: DonneeDynamique, id: string, nom: string | null, auteur = "sylve@example.com") => {
+const inserePlan = (db: DonneeDynamique, id: string, nom: string | null, auteur = "alex@example.com") => {
   db.prepare("INSERT INTO plans(id,data,rev,updated_at,updated_by,name) VALUES(?1,?2,1,?3,?4,?5)")
     .run(id, JSON.stringify({ outline: [], walls: [], openings: [], pieces: [], cells: [] }),
       new Date().toISOString(), auteur, nom);
@@ -77,7 +77,7 @@ const insereInvite = (db: DonneeDynamique, g: GraineInvite) => {
   db.prepare(
     "INSERT INTO invites(token,plan_id,role,created_at,created_by,expires_at,revoked,uses,last_used_at,last_name,last_guest_id) " +
     "VALUES(?1,?2,?3,?4,?5,?6,?7,?8,NULL,?9,?10)"
-  ).run(jeton(g.token), g.planId, g.role || "edit", new Date().toISOString(), "sylve@example.com",
+  ).run(jeton(g.token), g.planId, g.role || "edit", new Date().toISOString(), "alex@example.com",
     g.expiresAt === undefined ? new Date(Date.now() + 30 * JOUR_MS).toISOString() : g.expiresAt,
     g.revoked || 0, g.uses || 0, g.lastName ?? null, g.lastGuestId ?? null);
 };
@@ -525,7 +525,7 @@ await test("plan_get_ignore_p_sur_la_porte_invite", async () => {
   // deux lignes portaient le MÊME `updated_by`, donc l'assertion passait quel que soit le plan
   // servi : elle ne prouvait rien. Un test qui ne peut pas échouer sur le défaut qu'il décrit est
   // pire qu'absent, il rassure.
-  inserePlan(db, "appartement", "Chez nous", "sylve@example.com");
+  inserePlan(db, "appartement", "Chez nous", "alex@example.com");
   inserePlan(db, "autre-logement", "Ailleurs", "quelquun.dautre@example.com");
   insereInvite(db, { token: "getp1", planId: "appartement" });
   // `?p=` POINTS AT THE OTHER PLAN: a guest editing the URL must not reach it (design edge 5).
@@ -533,7 +533,7 @@ await test("plan_get_ignore_p_sur_la_porte_invite", async () => {
   const corps = await res.json<DonneeDynamique>();
   return expect(res.status === 200, "doit répondre 200, vu " + res.status)
       // Servi = le plan de l'invitation, PAS celui de `?p=` : les deux auteurs diffèrent.
-      && expect(corps.updatedBy === "Sylve", "doit servir le plan de l'invite, pas celui de ?p=, vu " + JSON.stringify(corps))
+      && expect(corps.updatedBy === "Alex", "doit servir le plan de l'invite, pas celui de ?p=, vu " + JSON.stringify(corps))
       // Et l'auteur est RÉDUIT : une adresse du foyer ne traverse pas jusqu'à un invité (edge 16).
       && expect(!String(corps.updatedBy).includes("@"), "aucune adresse ne doit atteindre un invité, vu " + JSON.stringify(corps.updatedBy));
 });
@@ -725,14 +725,14 @@ await test("ws_foyer_marque_guest_a_zero", async () => {
   const { env } = base();
   const { etat, room } = fakeRoom();
   const res = await wsUpgrade({
-    request: wsReq("https://plan.example.com/ws", HOTE_FOYER, { "Cf-Access-Authenticated-User-Email": "sylve@example.com" }),
+    request: wsReq("https://plan.example.com/ws", HOTE_FOYER, { "Cf-Access-Authenticated-User-Email": "alex@example.com" }),
     env: { ...env, ROOM: room },
   } as unknown as Parameters<typeof wsUpgrade>[0]);
   const vue = etat.requete;
   return expect(res.status !== 403, "la porte foyer ne doit jamais être refusée, vu " + res.status)
       && expect(!!vue, "le Durable Object doit avoir reçu une requête transmise")
       && expect(vue!.headers.get("X-Plan-Guest") === "0", "X-Plan-Guest doit être 0 sur la porte foyer")
-      && expect(vue!.headers.get("X-Plan-Email") === "sylve@example.com", "X-Plan-Email doit rester l'identité Access sur le foyer");
+      && expect(vue!.headers.get("X-Plan-Email") === "alex@example.com", "X-Plan-Email doit rester l'identité Access sur le foyer");
 });
 
 // =================================================================================================
@@ -744,7 +744,7 @@ await test("ws_foyer_marque_guest_a_zero", async () => {
 
 async function planGetFoyer(env: DonneeDynamique, url: string) {
   return planGet({
-    request: req(url, { host: HOTE_FOYER, headers: { "Cf-Access-Authenticated-User-Email": "sylve@example.com" } }),
+    request: req(url, { host: HOTE_FOYER, headers: { "Cf-Access-Authenticated-User-Email": "alex@example.com" } }),
     env,
   } as unknown as Parameters<typeof planGet>[0]);
 }
@@ -797,7 +797,7 @@ await test("plan_colonne_data_sql_null_se_lit_comme_une_ligne_absente", async ()
   const { db, env } = base();
   db.exec("ALTER TABLE plans RENAME TO plans_strict");
   db.exec("CREATE TABLE plans(id TEXT PRIMARY KEY, data TEXT, rev INTEGER NOT NULL DEFAULT 0, updated_at TEXT, updated_by TEXT, name TEXT)");
-  db.prepare("INSERT INTO plans(id,data,rev,updated_at,updated_by,name) VALUES('vide',NULL,0,?1,'sylve@example.com','Chez nous')")
+  db.prepare("INSERT INTO plans(id,data,rev,updated_at,updated_by,name) VALUES('vide',NULL,0,?1,'alex@example.com','Chez nous')")
     .run(new Date().toISOString());
   const res = await planGetFoyer(env, "https://plan.example.com/api/plan?p=vide");
   const corps = await res.json<DonneeDynamique>();
@@ -810,7 +810,7 @@ await test("plan_colonne_data_vide_se_lit_comme_une_ligne_absente", async () => 
   // La chaîne vide, elle, PASSE la contrainte NOT NULL : c'est le cas atteignable aujourd'hui, et
   // `JSON.parse("")` jette. Une ligne sans plan dedans n'est pas une panne du serveur.
   const { db, env } = base();
-  db.prepare("INSERT INTO plans(id,data,rev,updated_at,updated_by,name) VALUES('vide','',0,?1,'sylve@example.com','Chez nous')")
+  db.prepare("INSERT INTO plans(id,data,rev,updated_at,updated_by,name) VALUES('vide','',0,?1,'alex@example.com','Chez nous')")
     .run(new Date().toISOString());
   const res = await planGetFoyer(env, "https://plan.example.com/api/plan?p=vide");
   const corps = await res.json<DonneeDynamique>();
@@ -912,7 +912,7 @@ await test("ws_pose_toujours_l_echeance_vide_sur_le_foyer", async () => {
   const { etat, room } = fakeRoom();
   await wsUpgrade({
     request: wsReq("https://plan.example.com/ws", HOTE_FOYER, {
-      "Cf-Access-Authenticated-User-Email": "sylve@example.com",
+      "Cf-Access-Authenticated-User-Email": "alex@example.com",
       "X-Plan-Expires": "2099-01-01T00:00:00.000Z",
     }),
     env: { ...env, ROOM: room },

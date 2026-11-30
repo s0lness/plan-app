@@ -218,7 +218,7 @@ test("e2_plan_id_re_identique_functions_live_worker", () =>
 
 test("e2_nettoyage_de_nom_identique_functions_live_worker", () => {
   const cas = [
-    "Elise", "  padded  ", "", "a".repeat(200),
+    "Alice", "  padded  ", "", "a".repeat(200),
     "avant" + String.fromCharCode(7) + "milieu" + String.fromCharCode(127) + "apres",
     "avant" + String.fromCodePoint(0x202e) + "milieu" + String.fromCodePoint(0x202c) + "apres",
     "avant" + String.fromCodePoint(0x2066) + "milieu" + String.fromCodePoint(0x2069) + "apres",

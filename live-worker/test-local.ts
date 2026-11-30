@@ -970,15 +970,15 @@ for (const [label, op] of [
 // socket hiberne), l'objet avait `planId === null` et le snapshot retombait sur `main` : l'alarme
 // d'un plan partage ecrivait dans la ligne du FOYER. `ensureLoaded` relit donc la cle.
 {
-  const f = fakeRoom({ d1Row: { data: JSON.stringify(v5State()) }, planId: "annelets" });
+  const f = fakeRoom({ d1Row: { data: JSON.stringify(v5State()) }, planId: "demo" });
   // Pas d'appel a fetch : c'est exactement l'objet ressuscite par l'alarme.
   await f.room.storage.setAlarm(Date.now());
   await f.room.alarm();
-  ok(f.room.planId === "annelets", "le reveil relit planId depuis le storage, vu " + f.room.planId);
+  ok(f.room.planId === "demo", "le reveil relit planId depuis le storage, vu " + f.room.planId);
   const lu = f.d1Reads.find((r) => /SELECT/.test(r.sql));
-  ok(lu && lu.args[0] === "annelets", "la relecture D1 vise la ligne du plan, vu " + JSON.stringify(lu && lu.args));
+  ok(lu && lu.args[0] === "demo", "la relecture D1 vise la ligne du plan, vu " + JSON.stringify(lu && lu.args));
   const ecrit = f.d1Writes.find((w) => /INSERT INTO plans/.test(w.sql));
-  ok(ecrit && ecrit.args.includes("annelets"), "le snapshot ecrit dans la ligne du plan, vu " + JSON.stringify(ecrit && ecrit.args));
+  ok(ecrit && ecrit.args.includes("demo"), "le snapshot ecrit dans la ligne du plan, vu " + JSON.stringify(ecrit && ecrit.args));
   ok(ecrit && !ecrit.args.includes("main"), "et JAMAIS dans 'main' par repli muet");
 }
 // Un objet qui ne sait PAS quelle ligne est la sienne ne touche a rien : ni lecture, ni ecriture.
@@ -2003,7 +2003,7 @@ function lienPerturbe(room: PlanRoom, ws: unknown, {
 {
   const f = fakeD1Room({ data: JSON.stringify(v5State()) });
   await f.room.ensureLoaded();
-  const menage = f.mkWs("sylve@example.com", "hhh111");
+  const menage = f.mkWs("alex@example.com", "hhh111");
   const invite1 = f.mkWs("", "ggg111", { guest: true, name: "Marie", guestId: "g1", token: "tokA" });
   const invite2 = f.mkWs("", "ggg222", { guest: true, name: "", guestId: "g2", token: "tokB" });
 
@@ -2014,7 +2014,7 @@ function lienPerturbe(room: PlanRoom, ws: unknown, {
   ok(!("email" in helloG.you), "hello.you cote invite ne porte pas d'email");
   ok(helloG.peers.every((p: DonneeDynamique) => !("email" in p)), "hello.peers cote invite ne porte AUCUN email, meme pour le foyer");
   const peerFoyerVuParInvite = helloG.peers.find((p: DonneeDynamique) => p.tag === "hhh111");
-  ok(peerFoyerVuParInvite && peerFoyerVuParInvite.name === "Sylve",
+  ok(peerFoyerVuParInvite && peerFoyerVuParInvite.name === "Alex",
     "un pair du foyer est vu par l'invite avec un nom DERIVE de l'email, jamais vide, vu " + JSON.stringify(peerFoyerVuParInvite));
   const peerInvite2VuParInvite1 = helloG.peers.find((p: DonneeDynamique) => p.tag === "ggg222");
   ok(peerInvite2VuParInvite1 && peerInvite2VuParInvite1.guest === true && peerInvite2VuParInvite1.guestId === "g2",
@@ -2023,7 +2023,7 @@ function lienPerturbe(room: PlanRoom, ws: unknown, {
   // hello for the HOUSEHOLD: full fidelity, unchanged shape (older client compatible).
   await messageSocket(f.room, menage, JSON.stringify({ t: "hello" }));
   const helloF = menage.sent.find((m) => m.t === "hello");
-  ok(helloF.you.email === "sylve@example.com", "hello.you cote foyer garde l'email (retro-compatibilite)");
+  ok(helloF.you.email === "alex@example.com", "hello.you cote foyer garde l'email (retro-compatibilite)");
   const peerInviteVuParFoyer = helloF.peers.find((p: DonneeDynamique) => p.tag === "ggg111");
   ok(peerInviteVuParFoyer && peerInviteVuParFoyer.name === "Marie" && peerInviteVuParFoyer.guest === true,
     "le foyer voit le nom choisi par l'invite et son statut guest");
@@ -2032,7 +2032,7 @@ function lienPerturbe(room: PlanRoom, ws: unknown, {
   invite1.sent.length = 0; invite2.sent.length = 0;
   await messageSocket(f.room, menage, JSON.stringify({ t: "op", n: 1, op: { kind: "cell.set", cellId: "c1", name: "Vu depuis le foyer" } }));
   const opVuParInvite = invite1.sent.find((m) => m.t === "op");
-  ok(opVuParInvite && !("by" in opVuParInvite) && opVuParInvite.name === "Sylve",
+  ok(opVuParInvite && !("by" in opVuParInvite) && opVuParInvite.name === "Alex",
     "l'op du foyer, vue par un invite, ne porte pas 'by' et porte un nom derive, vu " + JSON.stringify(opVuParInvite));
 
   // A GUEST-authored op reaches the household WITH `by`, and reaches the OTHER guest WITHOUT it.
@@ -2048,13 +2048,13 @@ function lienPerturbe(room: PlanRoom, ws: unknown, {
   invite1.sent.length = 0;
   await messageSocket(f.room, menage, JSON.stringify({ t: "cursor", room: "__apt__", x: 1, y: 2 }));
   const curVu = invite1.sent.find((m) => m.t === "cursor");
-  ok(curVu && !("by" in curVu) && curVu.name === "Sylve", "curseur du foyer vu par un invite : pas de by, nom derive");
+  ok(curVu && !("by" in curVu) && curVu.name === "Alex", "curseur du foyer vu par un invite : pas de by, nom derive");
 
   // drag: same rule again.
   invite1.sent.length = 0;
   await messageSocket(f.room, menage, JSON.stringify({ t: "drag", room: "__apt__", pieceId: "p1", x: 1, y: 2 }));
   const dragVu = invite1.sent.find((m) => m.t === "drag");
-  ok(dragVu && !("by" in dragVu) && dragVu.name === "Sylve", "fantome de drag du foyer vu par un invite : pas de by, nom derive");
+  ok(dragVu && !("by" in dragVu) && dragVu.name === "Alex", "fantome de drag du foyer vu par un invite : pas de by, nom derive");
 
   // chat: entries carry name/guest at SEND TIME and are redacted per recipient on REPLAY too.
   await messageSocket(f.room, menage, JSON.stringify({ t: "chat", text: "bonjour depuis le foyer" }));
@@ -2064,7 +2064,7 @@ function lienPerturbe(room: PlanRoom, ws: unknown, {
   const helloId = invite3.sent.find((m) => m.t === "hello");
   ok(helloId.chat.every((c: DonneeDynamique) => !("by" in c)), "l'historique de chat rejoue a un invite ne porte AUCUN by");
   const chatFoyerVu = helloId.chat.find((c: DonneeDynamique) => c.text === "bonjour depuis le foyer");
-  ok(chatFoyerVu && chatFoyerVu.name === "Sylve", "message du foyer dans l'historique : nom derive pour l'invite, vu " + JSON.stringify(chatFoyerVu));
+  ok(chatFoyerVu && chatFoyerVu.name === "Alex", "message du foyer dans l'historique : nom derive pour l'invite, vu " + JSON.stringify(chatFoyerVu));
   const chatMarieVu = helloId.chat.find((c: DonneeDynamique) => c.text === "bonjour depuis Marie");
   ok(chatMarieVu && chatMarieVu.name === "Marie" && chatMarieVu.guest === true, "message de Marie garde son nom choisi et guest:true");
 
@@ -2089,7 +2089,7 @@ function lienPerturbe(room: PlanRoom, ws: unknown, {
   const f = fakeD1Room({ data: JSON.stringify(v5State()) });
   await f.room.ensureLoaded();
   const invite = f.mkWs("", "nnn111", { guest: true, name: "", guestId: "g9", token: "tokN" });
-  const menage = f.mkWs("sylve@example.com", "nnn222");
+  const menage = f.mkWs("alex@example.com", "nnn222");
 
   await messageSocket(f.room, invite, JSON.stringify({ t: "name", name: "  Léo‮oel  " }));
   const rep = invite.sent.find((m) => m.t === "name");
@@ -2126,7 +2126,7 @@ function lienPerturbe(room: PlanRoom, ws: unknown, {
     "plan5.replace d'un invite : refus numerote, chemin ordinaire (le client peut annuler)");
 
   // NEGATIVE CONTROL: the SAME op from a household socket is never caught by THIS gate.
-  const menage = f.mkWs("sylve@example.com", "rrr222");
+  const menage = f.mkWs("alex@example.com", "rrr222");
   await messageSocket(f.room, menage, JSON.stringify({ t: "op", n: 1, op: { kind: "plan5.replace", plan: replacePlan } }));
   ok(!menage.sent.some((m) => m.t === "err" && m.reason === "guest_no_replace"),
     "le meme op depuis le foyer n'est jamais refuse pour ce motif");
@@ -2179,7 +2179,7 @@ function lienPerturbe(room: PlanRoom, ws: unknown, {
 
   // Un compte du FOYER a un budget plus large, pas un budget absent : le plafond vise une boucle
   // folle, et un onglet du foyer boucle exactement comme un onglet d'invite.
-  const menage = f.mkWs("sylve@example.com", "ttt333");
+  const menage = f.mkWs("alex@example.com", "ttt333");
   for (let i = 1; i <= 600; i++) {
     await messageSocket(f.room, menage, JSON.stringify({ t: "op", n: i, op: { kind: "cell.set", cellId: "c1", name: "f" + i } }));
   }
@@ -2197,7 +2197,7 @@ function lienPerturbe(room: PlanRoom, ws: unknown, {
   const a1 = f.mkWs("", "vvv111", { guest: true, name: "A", guestId: "gA1", token: "tokRevoke" });
   const a2 = f.mkWs("", "vvv222", { guest: true, name: "A2", guestId: "gA2", token: "tokRevoke" });
   const b = f.mkWs("", "vvv333", { guest: true, name: "B", guestId: "gB", token: "tokAutre" });
-  const menage = f.mkWs("sylve@example.com", "vvv444");
+  const menage = f.mkWs("alex@example.com", "vvv444");
 
   const revokeReq = (body: DonneeDynamique, headers: Record<string, string> = { "X-Plan-Internal": "1" }) =>
     new Request("https://plan-live-internal/revoke", { method: "POST", headers, body: JSON.stringify(body) });
