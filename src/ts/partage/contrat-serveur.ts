@@ -74,14 +74,9 @@ export const ID_RE = /^[A-Za-z0-9_.:-]{1,80}$/;
 
 // ---- the types DERIVED from the constants, never hand-rewritten -----------------------------------
 export type OpeningType = (typeof OPENING_TYPES)[number];
-export type OpeningSide = (typeof OPENING_SIDES)[number];
 export type OpeningLeaf = (typeof OPENING_LEAVES)[number];
 export type ImageRatio = (typeof IMAGE_RATIOS)[number];
 export type CellFloor = (typeof CELL_FLOORS)[number];
-export type OpeningKey = (typeof OPENING_KEYS)[number];
-export type WallKey = (typeof WALL_KEYS)[number];
-export type PieceKey = (typeof PIECE_KEYS)[number];
-export type CellKey = (typeof CELL_KEYS)[number];
 
 // The four recognized floors, in the shape the reading code expects (`FLOORS.has(...)`).
 // A single source of truth: the list above.
