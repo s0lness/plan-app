@@ -1,13 +1,6 @@
-// src/ts/circulation/circulation.ts: THE CIRCULATION ENGINE, PORTED VERBATIM AND LAST.
-// This slice ports src/js/38-flow-ui.js (294 lines): the panel, the `#flowPill` pill,
-// the overlay layer, and the debounce/live-analysis split. The other four slices are
-// in the neighboring files, one for one:
-//   js/34 → contexte.ts · js/35 → grille.ts · js/36 → regles.ts · js/37 → correctifs.ts
-// and the `let`s of the old single closure are in etat.ts.
-//
-// "Eleven rules made right, no type defect in their history. Port it verbatim, last,
-// without touching it." (docs/reecriture.md §7.4). No threshold, no message, no constant,
-// no finding identifier has changed.
+// src/ts/circulation/circulation.ts: the Circulation panel, the `#flowPill` pill, the overlay
+// layer, and the debounce/live-analysis split. The engine itself is in contexte.ts, grille.ts,
+// regles.ts and correctifs.ts; its state in etat.ts.
 //
 // THE ONLY DEFECT THIS ENGINE HAS RECENTLY HAD WAS ITS INTEGRATION: it was inert with the panel
 // closed (`if(!flow && !overlay) return`), so the toolbar pill kept the last computed value,

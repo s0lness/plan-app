@@ -257,7 +257,7 @@ export interface EtatFil extends PlanFil {
 }
 
 // =================================================================================================
-//  THE OPERATIONS (docs/reecriture.md §5.3)
+//  THE OPERATIONS
 // =================================================================================================
 // An op is a FIELD-BY-FIELD DIFF: an absent field means "no opinion", and the server keeps
 // the value it holds (C-5). Hence the `Partial<…> & {id}`: a partial op is the ORDINARY case,

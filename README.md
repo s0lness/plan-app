@@ -112,8 +112,6 @@ d1 list`).
 - Never edit `index.html`; it is an output of `build.ts`.
 - Never add `wrangler.toml`: `DB` and `ROOM` are configured on the project, and
   an incomplete file would delete them.
-- `build.ts` rejects `--next`. The `--legacy` flag was removed along with the
-  archived pre-cutover build, which is not part of this repository.
 - Use `tests/all.ts` as the delivery barrier; run an individual suite only for a
   focused development loop.
 - Node runs `.ts` files directly here, without `tsx` or Bun.
@@ -122,6 +120,6 @@ d1 list`).
 ## Other documents
 
 Start with `AGENTS.md`, then `src/README.md` for the module map. The guarantees
-are in `docs/invariants.md`, the history in `docs/reecriture.md`, the
+are in `docs/invariants.md`, the reasons in `docs/decisions/`, the
 collaboration limits in `docs/collab-etat-de-l-art.md`, and deployment in
 `live-worker/DEPLOY.md`.

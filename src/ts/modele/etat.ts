@@ -82,7 +82,7 @@ function makeState(
  * for bootstrap that fallback is the "unreadable plan" path: the bytes are set aside verbatim
  * under their own key and offered for download in a banner.
  *
- * PRECEDENCE IS A DATA INVARIANT (D-4, docs/reecriture.md §3), not a style detail: the SERVER
+ * PRECEDENCE IS A DATA INVARIANT, not a style detail: the SERVER
  * shape is the FLAT plan, but `st.plan` (nested) remains accepted and takes PRIORITY, because it
  * is the COMPLETE local copy: it also carries the openings' `h`/`side`/`name`, which the wire has
  * not always carried (strict server keys). Reversing this silently erases the depth, side, and

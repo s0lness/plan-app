@@ -8,7 +8,7 @@
 //
 // THAT INVARIANT BECOMES STRUCTURAL: these are real ES modules, the `import` graph decides
 // the order, and a cycle would be a compile error. The whole class of "temporal dead zone
-// initialization error" disappears along with the manifest (docs/reecriture.md §2).
+// initialization error" disappears along with the manifest.
 
 export const clamp = (v: number, a: number, b: number): number => Math.max(a, Math.min(b, v));
 

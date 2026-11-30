@@ -444,8 +444,7 @@ function construireGenerateur() {
   `)(sanitizeState);
 }
 
-// The same plan, presented in the FIVE accepted input shapes. It's the data contract from
-// `docs/reecriture.md` §3, played out on randomly drawn geometries.
+// The same plan, presented in every accepted input shape, on randomly drawn geometries.
 function formesDe(plan: DonneeDynamique, graine: number) {
   const plat = JSON.parse(JSON.stringify(plan));
   return [
