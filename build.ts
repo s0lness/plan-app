@@ -107,7 +107,7 @@ const serrerHtml = (nom: string, t: string) =>
 // hosted file (the working copy of the Claude job lacks them).
 const PREAMBULE = [
   "<!doctype html>",
-  '<html lang="fr">',
+  '<html lang="en">',
   "<head>",
   '<meta charset="utf-8">',
   '<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">',

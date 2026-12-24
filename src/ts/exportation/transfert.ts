@@ -15,6 +15,7 @@ import { migrate } from "../modele/etat.ts";
 import { serialize } from "../app/persistance.ts";
 import { applyReplacedState, pushHistory } from "../historique/pile.ts";
 import { fitView } from "../rendu/vue.ts";
+import { prevenir } from "../app/question.ts";
 import { EMBEDDED } from "../fil/drapeaux.ts";
 
 // `EMBEDDED` MOVED to `fil/drapeaux.ts` (batch E4) and is now only re-exported here for
@@ -33,7 +34,7 @@ function importPlan(ctx: Contexte, text: unknown): boolean {
     const obj: unknown = JSON.parse(String(text));
     ns = migrate(obj, ctx.etat.opts);   // v1/v2/v3/v4 AND walls-only
     if (!ns || !ns.plan) throw 0;
-  } catch (_) { alert("Invalid plan file."); return false; }
+  } catch (_) { prevenir("Invalid plan file"); return false; }
   pushHistory(ctx);               // captures the layout from before: the import is undoable
   ns.setupDone = true;
   applyReplacedState(ctx, ns);    // shared, safe replacement path
@@ -106,7 +107,7 @@ export function brancherTransfert(ctx: Contexte): void {
     if (!file) return;
     const rdr = new FileReader();
     rdr.onload = (): void => { if (importPlan(ctx, rdr.result) && xferEl && !xferEl.hidden) closeXfer(); input.value = ""; };
-    rdr.onerror = (): void => { alert("Invalid plan file."); input.value = ""; };
+    rdr.onerror = (): void => { prevenir("Invalid plan file"); input.value = ""; };
     rdr.readAsText(file);
   });
 }

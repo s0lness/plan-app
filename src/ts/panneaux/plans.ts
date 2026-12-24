@@ -8,6 +8,7 @@ import type { Contexte } from "../app/contexte.ts";
 import { $ } from "../noyau/dom.ts";
 import { escapeHtml } from "../noyau/nombres.ts";
 import { PLANS_URL, SYNC_ON, estMenage, memoriserPlan, planCourant } from "../fil/drapeaux.ts";
+import { demander } from "../app/question.ts";
 import { toast } from "../app/toast.ts";
 import { ouvrirPartage } from "./partage.ts";
 
@@ -160,7 +161,7 @@ async function dupliquer(id: string): Promise<void> {
 
 async function supprimer(id: string): Promise<void> {
   const p = _plans.find((q) => q.id === id);
-  if (!ctxConfirm(`Delete “${p ? p.name : id}”? This cannot be undone.`)) return;
+  if (!await demander(`Delete “${p ? p.name : id}”?`, "This cannot be undone.", "Delete")) return;
   try {
     const r = await fetch(PLANS_URL, {
       method: "DELETE",
@@ -172,11 +173,6 @@ async function supprimer(id: string): Promise<void> {
     peindre();
   } catch (_) { dire("Delete failed: check your connection."); }
 }
-
-/** A single confirmation, isolated so it stays replaceable by the in-house modal later. */
-const ctxConfirm = (msg: string): boolean => {
-  try { return window.confirm(msg); } catch (_) { return false; }
-};
 
 /** The current plan's cached name, for the toolbar Invite button: this panel already fetches
  *  the plan list for its own rows (`_plans`), so the button reads from there instead of firing a

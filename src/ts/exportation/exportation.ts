@@ -21,6 +21,7 @@ import { render } from "../rendu/rendu.ts";
 import { clearSel } from "../rendu/selection.ts";
 import { furnitureListHTML, furnitureListText } from "./liste-mobilier.ts";
 import { clearPrint, exportPNG, printPlan } from "./impression.ts";
+import { demander } from "../app/question.ts";
 import { brancherTransfert } from "./transfert.ts";
 import { renommerCelluleEnLigne } from "../panneaux/renommer-en-ligne.ts";
 
@@ -87,8 +88,8 @@ export function brancherExport(ctx: Contexte): void {
   brancherTransfert(ctx);
 
   // ---- "Clear" ------------------------------------------------------------------------------
-  $("btnClear")?.addEventListener("click", () => {
-    if (ctx.etat.plan.pieces.length && !confirm("Remove all furniture from the flat?")) return;
+  $("btnClear")?.addEventListener("click", async () => {
+    if (ctx.etat.plan.pieces.length && !await demander("Remove all furniture?", "The walls and openings stay.", "Remove")) return;
     pushHistory(ctx); ctx.etat.plan.pieces.length = 0; v5Touch(ctx); clearSel(ctx);
     ctx.crochets.hideInspector?.(); render(ctx);
   });

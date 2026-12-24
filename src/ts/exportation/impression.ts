@@ -15,6 +15,7 @@ import { $ } from "../noyau/dom.ts";
 import { nomFichierExport } from "../noyau/nombres.ts";
 import { buildMasterSVG } from "./svg-maitre.ts";
 import { furnitureListHTML } from "./liste-mobilier.ts";
+import { prevenir } from "../app/question.ts";
 
 export interface RenduPNG {
   blob: Blob | null;
@@ -63,7 +64,7 @@ export function exportPNG(ctx: Contexte): Promise<RenduPNG> {
     if (res.blob) setTimeout(() => URL.revokeObjectURL(url), 0);
     return res;
   }).catch((err: unknown) => {
-    try { alert("PNG export failed: " + ((err as Error)?.message || err)); } catch (_) { /* no alert available */ }
+    prevenir("PNG export failed", String((err as Error)?.message || err));
     throw err;
   });
 }

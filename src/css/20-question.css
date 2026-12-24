@@ -1,0 +1,4 @@
+  .ask{z-index:450}
+  .ask-card{grid-template-columns:1fr;width:min(400px,100%)}
+  .ask-card .setup-actions{justify-content:flex-end}
+  .ask-card .btn{min-height:44px;padding:8px 16px}

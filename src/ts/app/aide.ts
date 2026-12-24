@@ -12,6 +12,7 @@ export function brancherAide(ctx: Contexte): void {
   const openHelp = (): void => { helpEl.hidden = false; };
   const closeHelp = (): void => { helpEl.hidden = true; };
   $("btnHelp")?.addEventListener("click", openHelp);
+  $("btnMenuHelp")?.addEventListener("click", openHelp);
   $("helpClose")?.addEventListener("click", closeHelp);
   helpEl.addEventListener("pointerdown", (e) => { if (e.target === helpEl) closeHelp(); });
   // Escape closes it from anywhere while help is open (focus may be on the body).

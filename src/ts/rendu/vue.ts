@@ -117,7 +117,7 @@ export function updateReadout(ctx: Contexte): void {
   const u = aptBBox(ctx);
   const sr = $("scaleReadout");
   if (sr) {
-    sr.textContent = `${(u.w / 100).toFixed(2)} × ${(u.l / 100).toFixed(2)} m  ·  scale 1:${Math.round(100 / ctx.vue.scale) || "?"}  ·  grid = 1 m`;
+    sr.textContent = `${(u.w / 100).toFixed(2).replace(".", ",")} × ${(u.l / 100).toFixed(2).replace(".", ",")} m  ·  scale 1:${Math.round(100 / ctx.vue.scale) || "?"}  ·  grid = 1 m`;
   }
   const P = ctx.etat.plan;
   const tot = (P && Array.isArray(P.outline) && P.outline.length > 2) ? Math.abs(v5SignedArea(P.outline)) / 10000 : 0;

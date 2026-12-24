@@ -14,6 +14,7 @@ import type { Contexte } from "../app/contexte.ts";
 import { $ } from "../noyau/dom.ts";
 import { escapeHtml } from "../noyau/nombres.ts";
 import { INVITES_URL, SYNC_ON, estMenage } from "../fil/drapeaux.ts";
+import { demander } from "../app/question.ts";
 import { toast } from "../app/toast.ts";
 
 // =================================================================================================
@@ -163,15 +164,11 @@ async function creerLien(): Promise<void> {
   finally { if (btn) btn.disabled = false; }
 }
 
-/** Same isolation as `panneaux/plans.ts`'s `ctxConfirm`: one line, replaceable by the in-house
- *  modal later, and it says exactly what revoking does (design doc's copy guidance). */
-const confirmerRevocation = (): boolean => {
-  try { return window.confirm("Revoke this link? Anyone still connected with it will be disconnected."); }
-  catch (_) { return false; }
-};
+const confirmerRevocation = (): Promise<boolean> =>
+  demander("Revoke this link?", "Anyone still connected with it will be disconnected.", "Revoke");
 
 async function revoquer(token: string): Promise<void> {
-  if (!token || !confirmerRevocation()) return;
+  if (!token || !await confirmerRevocation()) return;
   try {
     const r = await fetch(INVITES_URL, {
       method: "DELETE",

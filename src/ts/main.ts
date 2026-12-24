@@ -58,6 +58,7 @@ import { brancherExport } from "./exportation/exportation.ts";
 import { brancherCirculation } from "./circulation/circulation.ts";
 import { brancherOptions, direPlanIllisible } from "./app/options.ts";
 import { brancherAide } from "./app/aide.ts";
+import { brancherQuestion } from "./app/question.ts";
 import { brancherDiagnostics } from "./app/diagnostics.ts";
 import { EMBEDDED } from "./exportation/transfert.ts";
 import { brancherFil } from "./fil/branchement.ts";
@@ -181,6 +182,7 @@ function amorcer(): { ctx: Contexte; fil: Fil } {
   // One wiring call per sub-batch, in its own module. The order of these seven lines is not a
   // contract: these are wiring calls, not declarations.
   brancherOptions(ctx);
+  brancherQuestion();
   brancherAide(ctx);
   brancherInspecteur(ctx);
   brancherFicheCellule(ctx);
