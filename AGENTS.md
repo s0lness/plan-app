@@ -56,8 +56,9 @@ node tests/all.ts        # THE BARRIER: two tsc passes + six suites, ~30 s, no b
   runs a browser here (0023).
 
 ### Rules that cost an afternoon each
-- **A new test is seen red before green.** Remove the fix, run it; if it still passes it tests
-  nothing. A fixture that writes the same value on both sides of a comparison proves nothing.
+- **No new test by default.** The exception is what damages or loses a plan without the screen
+  showing it (model, storage, sync, migration). A test red because a screen or a label changed is
+  deleted, not repaired.
 - **Never author source through a shell heredoc**: escapes do not survive. Heredocs are for data.
 - **This repository is PUBLIC.** No real hostname, address, e-mail or apartment, least of all
   disguised as a test fixture. Hosts come from environment variables; docs write `plan.example.com`.
