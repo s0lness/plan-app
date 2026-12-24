@@ -55,8 +55,7 @@ export function toast(msg: string, opts?: OptionsToast): boolean {
   }
   if (!el) {
     el = document.createElement("div");
-    el.className = "walls-hint app-toast";
-    el.style.bottom = "auto"; el.style.top = "14px";
+    el.className = "app-toast";
     vp.appendChild(el);
   }
   el.hidden = false; el.textContent = msg;

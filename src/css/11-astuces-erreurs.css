@@ -5,6 +5,8 @@
     background:#fbeeeb;border:1px solid var(--danger);border-radius:var(--radius-chip);padding:10px 12px;
     color:#7a2f24;font-size:12.5px;line-height:1.45;box-shadow:var(--shadow)}
   .boot-notice span{flex:1;min-width:0}
+  .app-toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);
+    background:var(--ink);color:#fff;font-size:12px;padding:6px 12px;border-radius:16px;z-index:210;opacity:.92;pointer-events:none}
   .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
   .empty span{color:var(--faint);font-size:13px;background:var(--bg);padding:6px 12px;border-radius:var(--radius-chip)}
 
