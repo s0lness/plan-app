@@ -34,12 +34,12 @@ function v5DeviceTag(): string {
 let _plan: (() => PlanV5 | null | undefined) | null = null;
 export function brancherPlanIdentite(fn: () => PlanV5 | null | undefined): void { _plan = fn; }
 
-const radicauxUtilises = (avecEtiquette: boolean, plan?: PlanV5 | null): Set<string> => {
+const radicauxUtilises = (plan?: PlanV5 | null): Set<string> => {
   const P = plan || (_plan && _plan()) || ({} as PlanV5);
   const used = new Set<string>();
   (["walls", "openings", "pieces", "cells"] as const).forEach((k) => {
     const l = (P as unknown as Record<string, { id: unknown }[]>)[k] || [];
-    l.forEach((e) => used.add(avecEtiquette ? String(e.id).replace(/-[a-z0-9]+$/, "") : String(e.id)));
+    l.forEach((e) => used.add(String(e.id).replace(/-[a-z0-9]+$/, "")));
   });
   return used;
 };
@@ -50,18 +50,10 @@ export function v5NewId(prefix: string, plan?: PlanV5 | null): string {
   // instead of restarting at w1 as soon as a label frees up the small numbers.
   // A pure model operation may pass the plan it is editing. The ordinary UI path keeps using the
   // plan wired at boot, so existing callers and their identifiers remain unchanged.
-  const used = radicauxUtilises(true, plan);
+  const used = radicauxUtilises(plan);
   let n = 1, base: string;
   do { base = prefix + (n++); } while (used.has(base));
   return base + "-" + tag;
-}
-
-/** C-8, the derived case: no label, local numbering, as before. */
-export function v5DerivedId(prefix: string): string {
-  const used = radicauxUtilises(false);
-  let n = 1, id: string;
-  do { id = prefix + (n++); } while (used.has(id));
-  return id;
 }
 
 // ---- GUEST CLIENT: A GUEST'S OWN SECOND TAB (decision 0004, edge 8) ---------------------------

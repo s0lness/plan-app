@@ -30,10 +30,6 @@ let histLog: Op[] = [];
 
 const snapshot = (ctx: Contexte): string => JSON.stringify(serialize(ctx));
 
-export function histInfo(): { undo: number; redo: number; log: number } {
-  return { undo: undoStack.length, redo: redoStack.length, log: histLog.length };
-}
-
 /**
  * Logs an op COMING FROM A PEER. `plan5.replace` replaces the whole shared plan (import,
  * conversion, old client): none of our snapshots describe a past of THIS plan anymore, so we clear

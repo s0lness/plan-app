@@ -732,10 +732,6 @@ export interface AmincissementOuverture {
 let ardoiseRefus: RefusOuverture | null = null;
 let ardoiseThinned: AmincissementOuverture | null = null;
 
-export function v5LastThinned(): AmincissementOuverture | null {
-  return ardoiseThinned;
-}
-
 function v5OpeningFitsWall(op: Pick<Ouverture, "w">, w: Pick<Mur, "a" | "b">): boolean {
   return v5Seg(w).L + 0.5 >= op.w;
 }
